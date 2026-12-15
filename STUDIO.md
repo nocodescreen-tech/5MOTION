@@ -15,4 +15,11 @@ Open http://127.0.0.1:4173 in a recent Chromium-based desktop browser. The studi
 - Browser real-time WebM export, optional synthesized instrumental and clicks, no voiceover.
 - Local FFmpeg MP4 conversion. Requires FFmpeg installed; WebM fallback on conversion failure.
 ## Limits
-No LLM connection, arbitrary keyframe editor, real Three.js, image/video upload, cloud rendering, multi-user authentication, or true 3D camera yet. The browser export is real-time and can drop frames; 60 fps is requested, not guaranteed. Keep the tab visible. The legacy Python demo remains separate and unchanged. GitHub Actions tests verify engine and server basics; browser visual QA and real MP4 export need manual verification.
+No required external LLM connection, arbitrary keyframe editor, real Three.js, image/video upload, cloud rendering, multi-user authentication, or true 3D camera yet. The browser export is real-time and can drop frames; 60 fps is requested, not guaranteed. Keep the tab visible. The legacy Python demo remains separate and unchanged. GitHub Actions tests verify engine and server basics; browser visual QA and real MP4 export need manual verification.
+
+## Optional local AI
+Install Ollama and download a compatible instruction model on your machine. Start Ollama on its default local port, then run:
+```sh
+MOTION_AI_MODEL=your-installed-model npm start
+```
+Use the "Composer avec IA locale" button. The model proposes scene titles, an accent color and entrance effects; the deterministic engine builds and validates the composition. The model itself is not bundled. No paid remote API is required; local model inference consumes device resources. This integration has not been tested against a running model yet.
