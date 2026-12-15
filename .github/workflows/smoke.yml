@@ -1,0 +1,19 @@
+name: Render smoke test
+on: [push, pull_request]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: python -m pip install -r requirements.txt
+      - run: python render.py --output smoke.mp4 --fps 12 --seconds 2
+      - run: ffprobe -v error -show_streams smoke.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smoke-video
+          path: smoke.mp4
